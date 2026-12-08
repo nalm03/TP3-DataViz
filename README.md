@@ -2,6 +2,8 @@
 
 Master 2 Data Science - Université Lyon 1 (2026-2027)
 
+ALLAM Nina et SAMADI Doaa
+
 ## Objectif
 
 Réaliser une carte choroplèthe interactive représentant
