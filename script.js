@@ -17,7 +17,6 @@ const path = d3.geoPath()
 // Échelle de couleurs
 const color = d3.scaleSequential(d3.interpolateGreens);
 
-// Info-bulle
 const tooltip = d3.select("body")
     .append("div")
     .attr("class", "tooltip")
@@ -32,15 +31,13 @@ d3.csv("data/mesDonnees.csv").then(function(data) {
         return row.L_TYP_REG_DECHET === "DEEE";
     });
 
-    // Échelle chromatique dynamique
     color.domain(d3.extent(cleanData, function(row) {
         return parseFloat(row.TONNAGE_T.replace(",", "."));
     }));
 
-    // Chargement du fond de carte
     d3.json("data/departements-version-simplifiee.geojson").then(function(json) {
 
-        // Jointure des données pour toutes les années
+        // Jointure des données
         for (var j = 0; j < json.features.length; j++) {
 
             var codeDept = json.features[j].properties.code;
@@ -57,29 +54,33 @@ d3.csv("data/mesDonnees.csv").then(function(data) {
             });
         }
 
-        // Fonction de mise à jour de la carte
-        function drawMap(annee) {
+        // Gestion de la souris
+        svg.selectAll("path")
+            .data(json.features)
+            .join("path")
+            .attr("d", path)
+            .attr("stroke", "white")
+            .on("mouseover", function(event, d) {
 
+                var val = d.properties.valeursParAnnee[anneeChoisie];
+
+                tooltip.style("opacity", 1)
+                    .html("<strong>" + d.properties.nom + "</strong> : "
+                        + (val != null ? val + " t" : "Non disponible"));
+            })
+            .on("mousemove", function(event) {
+                tooltip.style("left", (event.pageX + 10) + "px")
+                    .style("top", (event.pageY - 15) + "px");
+            })
+            .on("mouseout", function() {
+                tooltip.style("opacity", 0);
+            });
+
+        // Fonction de mise à jour
+        function drawMap(annee) {
             svg.selectAll("path")
                 .data(json.features)
                 .join("path")
-                .attr("d", path)
-                .attr("stroke", "white")
-                .on("mouseover", function(event, d) {
-
-                    var val = d.properties.valeursParAnnee[annee];
-
-                    tooltip.style("opacity", 1)
-                        .html("<strong>" + d.properties.nom + "</strong> : "
-                            + (val != null ? val + " t" : "Non disponible"));
-                })
-                .on("mousemove", function(event) {
-                    tooltip.style("left", (event.pageX + 10) + "px")
-                        .style("top", (event.pageY - 15) + "px");
-                })
-                .on("mouseout", function() {
-                    tooltip.style("opacity", 0);
-                })
                 .transition()
                 .duration(400)
                 .style("fill", function(d) {
@@ -88,7 +89,6 @@ d3.csv("data/mesDonnees.csv").then(function(data) {
                 });
         }
 
-        // Affichage initial de la carte
         drawMap(anneeChoisie);
 
         // Curseur temporel
@@ -96,6 +96,7 @@ d3.csv("data/mesDonnees.csv").then(function(data) {
 
         d3.select("#slider").on("input", function() {
             const annee = annees[this.value];
+            anneeChoisie = annee;
             d3.select("#annee-label").text(annee);
             drawMap(annee);
         });
