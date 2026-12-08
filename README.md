@@ -31,7 +31,7 @@ Lien : https://nalm03.github.io/TP3-DataViz/
 
 ### Aperçu
 
-![Aperçu de la carte](image.png)
+<img src="image.png" width="500">
 
 ## Sources des données
 
