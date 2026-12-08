@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP3 - Visualisation spatiale</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Évolution des déchets en France</h1>
+
+    <div style="margin: 1.5rem 0;">
+        <label for="slider">Année : <span id="annee-label">2009</span></label><br>
+        <input id="slider" type="range" value="0" min="0" max="6" step="1" style="width: 280px;">
+    </div>
+
+    <svg id="map"></svg>
+
+    <script src="script.js"></script>
+</body>
+</html>
